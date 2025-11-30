@@ -1,0 +1,113 @@
+:root {
+  --bg-dark: #1e293b;
+  --primary: #3b82f6;
+  --danger: #ef4444;
+  --success: #10b981;
+  --card-bg: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #f1f5f9;
+  color: #334155;
+}
+
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  color: var(--bg-dark);
+  margin-bottom: 2rem;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .main-grid { grid-template-columns: 1fr; }
+}
+
+/* Panel Izquierdo */
+.controls-card {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  height: fit-content;
+}
+
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem;}
+.form-group input { 
+  width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;
+}
+.form-group small { display: block; color: #64748b; margin-top: 4px; font-size: 0.8rem; }
+
+.btn-simulate {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-simulate:hover { background-color: #2563eb; }
+.btn-simulate:disabled { background-color: #94a3b8; }
+
+/* Panel Derecho */
+.results-area { display: flex; flex-direction: column; gap: 20px; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.kpi-card {
+  background: white;
+  padding: 1.2rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  border-left: 5px solid #ccc;
+}
+
+.kpi-card.danger { border-left-color: var(--danger); }
+.kpi-card.success { border-left-color: var(--success); }
+.kpi-card.neutral { border-left-color: var(--primary); }
+
+.kpi-icon { background: #f1f5f9; padding: 10px; border-radius: 50%; display: flex; }
+.kpi-card h3 { margin: 0; font-size: 0.85rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;}
+.kpi-card p { margin: 5px 0 0 0; font-size: 1.5rem; font-weight: bold; color: #1e293b; }
+
+.chart-container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  min-height: 400px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  color: #94a3b8;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+}
